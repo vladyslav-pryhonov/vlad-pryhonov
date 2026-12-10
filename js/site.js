@@ -179,7 +179,19 @@
   var form = $('leadForm'), lead = null;
   function validTelegram(v) { return /^@?[a-zA-Z0-9_]{4,32}$/.test(v); }           // 32 – максимум юзернейма в Telegram; збігається з перевіркою на сервері
   var PHONE_MAX = 10;                                                                  // у полі лише національний номер: не більше 10 цифр (097…, 971234567)
-  function validPhone(v) { var n = (v.match(/\d/g) || []).length; return n >= 6 && n <= PHONE_MAX && !/[^\d\s()+\-]/.test(v); }
+  function validPhone(v) {
+    if (/[^\d\s()+\-]/.test(v)) return false;
+    var code = $('fPhoneCode').value;
+    if (code === '+380') return /^\+380[1-9]\d{8}$/.test(normalizePhone(code, v));     // рівно 9 цифр після +380 (або 10 з нулем: 097…)
+    var n = (v.match(/\d/g) || []).length; return n >= 6 && n <= PHONE_MAX;
+  }
+  function phoneError(v) {
+    if (/[^\d\s()+\-]/.test(v)) return 'Перевірте номер телефону: мають бути лише цифри';
+    var code = $('fPhoneCode').value;
+    var tooLong = code === '+380' ? normalizePhone(code, v).length > 13 : (v.match(/\d/g) || []).length > PHONE_MAX;
+    if (code !== '+380') return tooLong ? 'Номер занадто довгий: перевірте, чи немає зайвих цифр' : 'Номер занадто короткий: перевірте, чи всі цифри вписані';
+    return (tooLong ? 'Зайва цифра в номері' : 'Не вистачає цифр у номері') + ': має бути як 097 123 45 67';
+  }
   /* Під час введення й вставки лишає тільки цифри, знімає вже вписаний код країни (+380…, 380…) і обрізає до 10 цифр */
   function cleanPhoneInput(raw, code) {
     var d = raw.replace(/\D/g, ''), cd = code.replace(/\D/g, '');
@@ -200,7 +212,7 @@
     var tv = tg.value.trim(), pv = ph.value.trim(), msg = '';
     var tgBad = tv && !validTelegram(tv), phBad = pv && !validPhone(pv);
     if (!tv && !pv) msg = 'Вкажіть Telegram або телефон для зв\'язку';
-    else if (phBad) msg = /[^\d\s()+\-]/.test(pv) ? 'Перевірте номер телефону: мають бути лише цифри' : ((pv.match(/\d/g) || []).length > 13 ? 'Номер занадто довгий: перевірте, чи немає зайвих цифр' : 'Номер занадто короткий: перевірте, чи всі цифри вписані');
+    else if (phBad) msg = phoneError(pv);
     else if (tgBad) msg = 'Перевірте Telegram: схоже, юзернейм неповний';
     tg.setAttribute('aria-invalid', (tgBad || (!tv && !pv)) ? 'true' : 'false'); ph.setAttribute('aria-invalid', (phBad || (!tv && !pv)) ? 'true' : 'false');
     err.textContent = msg;
