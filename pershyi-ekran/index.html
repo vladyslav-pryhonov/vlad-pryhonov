@@ -2,7 +2,7 @@
 <html lang="uk">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net https://*.plerdy.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://www.facebook.com https://*.plerdy.com; font-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.facebook.com https://connect.facebook.net https://*.plerdy.com; frame-src https://www.youtube-nocookie.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-qVMZkhRpKhZYOLpSxTu6ORJx594d6gOMN4zw+/WV9Ig=' https://www.googletagmanager.com https://connect.facebook.net https://*.plerdy.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://www.facebook.com https://*.plerdy.com; font-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.facebook.com https://connect.facebook.net https://*.plerdy.com; frame-src https://www.youtube-nocookie.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Безкоштовний перший екран сайту за 24 години – Vlad Pryhonov</title>
@@ -33,15 +33,15 @@
 <meta name="twitter:image" content="https://pryhonov.com/img/og-pershyi-1.jpg">
 <script src="/js/boot.js"></script>
 <link rel="preload" as="font" type="font/woff2" href="/fonts/onest-400-cyrillic.woff2" crossorigin>
-<link rel="stylesheet" href="/css/fonts.css?v=20261217a">
-<link rel="stylesheet" href="/css/tokens.css?v=20261217a">
-<link rel="stylesheet" href="/css/base.css?v=20261217a">
-<link rel="stylesheet" href="/css/components.css?v=20261217a">
-<link rel="stylesheet" href="/css/header.css?v=20261217a">
-<link rel="stylesheet" href="/css/case.css?v=20261217a">
-<link rel="stylesheet" href="/css/sections.css?v=20261217a">
-<link rel="stylesheet" href="/css/process.css?v=20261217a">
-<link rel="stylesheet" href="/css/pages.css?v=20261217a">
+<link rel="stylesheet" href="/css/fonts.css?v=20261217b">
+<link rel="stylesheet" href="/css/tokens.css?v=20261217b">
+<link rel="stylesheet" href="/css/base.css?v=20261217b">
+<link rel="stylesheet" href="/css/components.css?v=20261217b">
+<link rel="stylesheet" href="/css/header.css?v=20261217b">
+<link rel="stylesheet" href="/css/case.css?v=20261217b">
+<link rel="stylesheet" href="/css/sections.css?v=20261217b">
+<link rel="stylesheet" href="/css/process.css?v=20261217b">
+<link rel="stylesheet" href="/css/pages.css?v=20261217b">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -495,8 +495,32 @@
   </div>
 </div>
 
-<script src="/js/page.js?v=20261217a" defer></script>
-<script src="/js/case.js?v=20261217a" defer></script>
-<script src="/js/site.js?v=20261217a" defer></script>
+<script src="/js/page.js?v=20261217b" defer></script>
+<script src="/js/case.js?v=20261217b" defer></script>
+<script src="/js/site.js?v=20261217b" defer></script>
+<!-- BEGIN PLERDY CODE -->
+<!-- Код стоїть прямо в HTML, щоб Plerdy бачив його під час перевірки, але запускається лише після згоди на cookie.
+     Після будь-якої зміни тексту цього скрипта треба перерахувати його sha256 у CSP (meta вгорі) -->
+<script data-plerdy_code='1'>
+(function(w,d){
+  function load(){
+    if(w.__plerdyCode)return;
+    if(!/(^|\.)pryhonov\.com$/.test(w.location.hostname))return;
+    try{if(w.localStorage.getItem("cookieConsent")!=="accepted")return;}catch(e){return;}
+    w.__plerdyCode=1;
+    w._protocol=w.location.protocol=="https:"?"https://":"http://";
+    w._site_hash_code="b83c34bf454defd8fff2a8952257b423";
+    w._suid=84985;
+    var s=d.createElement("script");
+    s.async=true;
+    s.referrerPolicy="strict-origin-when-cross-origin";
+    s.src="https://a.plerdy.com/public/js/click/main.js?v="+Math.random();
+    d.head.appendChild(s);
+  }
+  load();
+  d.addEventListener("cookie-accepted",load);
+})(window,document);
+</script>
+<!-- END PLERDY CODE -->
 </body>
 </html>
