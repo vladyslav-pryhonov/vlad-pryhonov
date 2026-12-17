@@ -11,6 +11,7 @@
     telegram: 'vvladdos_ik',
     ga4: 'G-HC06J6SL8W',
     pixel: '4639720499582370',
+    plerdy: { hash: 'b83c34bf454defd8fff2a8952257b423', suid: 84985 },
     youtube: ''                       // ID ролика для блоку «Про мене»; порожньо – слот вимкнений
   };
   var IS_PROD = /(^|\.)pryhonov\.com$/.test(location.hostname);
@@ -123,6 +124,10 @@
       window.gtag('js', new Date()); window.gtag('config', CFG.ga4);
       !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
       window.fbq('init', CFG.pixel); window.fbq('track', 'PageView');
+      /* Plerdy (карти кліків, записи сеансів): той самий код, що видає сервіс, але лише після згоди на cookie */
+      window.__plerdyCode = 1; window._protocol = 'https://'; window._site_hash_code = CFG.plerdy.hash; window._suid = CFG.plerdy.suid;
+      var p = document.createElement('script'); p.async = true; p.referrerPolicy = 'strict-origin-when-cross-origin'; p.setAttribute('data-plerdy_code', '1');
+      p.src = 'https://a.plerdy.com/public/js/click/main.js?v=' + Math.random(); document.head.appendChild(p);
     }
     var c = get();
     if (c === 'accepted') loadTrackers();
